@@ -6,97 +6,95 @@
     <title>Formularz rejestracyjny</title>
 
     <style>
-       
-body {
-    font-family: Arial;
-    background-color: white;
-    margin: 15px;
-}
+        body {
+            font-family: Arial;
+            background-color: white;
+            margin: 15px;
+        }
 
-.formularz {
-    width: 100%;
-    box-sizing: border-box;
-    margin: auto;
-    padding: 15px;
-    background-color: white;
-    border: 1px solid gray;
-}
+        .formularz {
+            width: 100%;
+            box-sizing: border-box;
+            margin: auto;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid gray;
+        }
 
-h1 {
-    color: black;
-}
+        h1 {
+            color: black;
+        }
 
-.kolumny {
-    display: flex;
-    gap: 25px;
-}
+        .kolumny {
+            display: flex;
+            gap: 25px;
+        }
 
-.lewa, .prawa {
-    width: 50%;
-}
+        .lewa, .prawa {
+            width: 50%;
+        }
 
-.sekcja {
-    margin-bottom: 15px;
-}
+        .sekcja {
+            margin-bottom: 15px;
+        }
 
-.sekcja h3 {
-    font-size: 16px;
-    margin-bottom: 6px;
-}
+        .sekcja h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
 
-.prostokat {
-    border: 1px solid gray;
-    padding: 12px;
-    width: 100%;
-    box-sizing: border-box;
-}
+        .prostokat {
+            border: 1px solid gray;
+            padding: 12px;
+            width: 100%;
+            box-sizing: border-box;
+        }
 
-.pole {
-    margin: 8px 0;
-}
+        .pole {
+            margin: 8px 0;
+        }
 
-.pole label {
-    display: block;
-}
+        .pole label {
+            display: block;
+        }
 
-input[type="text"],
-input[type="password"],
-select {
-    padding: 6px;
-    margin-top: 4px;
-}
+        input[type="text"],
+        input[type="password"],
+        select {
+            padding: 6px;
+            margin-top: 4px;
+        }
 
-.pionowo label {
-    display: block;
-    margin: 6px 0;
-}
+        .pionowo label {
+            display: block;
+            margin: 6px 0;
+        }
 
-.poziomo label {
-    display: inline-block;
-    margin: 6px 8px 6px 0;
-}
+        .poziomo label {
+            display: inline-block;
+            margin: 6px 8px 6px 0;
+        }
 
-textarea {
-    width: 95%;
-    height: 70px;
-}
+        textarea {
+            width: 95%;
+            height: 70px;
+        }
 
-button, input[type="submit"], input[type="reset"] {
-    padding: 8px 15px;
-    margin: 5px;
-    cursor: pointer;
-}
+        button, input[type="submit"], input[type="reset"] {
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
 
-@media (max-width: 700px) {
-    .kolumny {
-        display: block;
-    }
+        @media (max-width: 700px) {
+            .kolumny {
+                display: block;
+            }
 
-    .lewa, .prawa {
-        width: 100%;
-    }
-}
-
+            .lewa, .prawa {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -118,6 +116,7 @@ button, input[type="submit"], input[type="reset"] {
 
                 <div class="sekcja">
                     <h3>DANE PODSTAWOWE</h3>
+
                     <div class="prostokat">
 
                         <div class="pole">
@@ -153,6 +152,7 @@ button, input[type="submit"], input[type="reset"] {
 
                 <div class="sekcja">
                     <h3>WYBIERZ OPCJĘ</h3>
+
                     <div class="prostokat">
 
                         <p>Płeć:</p>
@@ -193,6 +193,7 @@ button, input[type="submit"], input[type="reset"] {
 
                 <div class="sekcja">
                     <h3>ZAINTERESOWANIA</h3>
+
                     <div class="prostokat">
 
                         <p>Zaznacz, co Cię interesuje (możesz wybrać kilka):</p>
@@ -204,11 +205,22 @@ button, input[type="submit"], input[type="reset"] {
                             <label><input type="checkbox" name="zainteresowania" value="Muzyka"> Muzyka</label>
                         </div>
 
+                        <button type="button"
+                            onclick="document.querySelectorAll('input[name=zainteresowania]').forEach(p => p.checked = true)">
+                            ZAZNACZ WSZYSTKIE
+                        </button>
+
+                        <button type="button"
+                            onclick="document.querySelectorAll('input[name=zainteresowania]').forEach(p => p.checked = false)">
+                            ODZNACZ WSZYSTKIE
+                        </button>
+
                     </div>
                 </div>
 
                 <div class="sekcja">
                     <h3>PREFERENCJE (SPOSÓB KONTAKTU)</h3>
+
                     <div class="prostokat">
 
                         <div class="pionowo">
@@ -222,6 +234,7 @@ button, input[type="submit"], input[type="reset"] {
 
                 <div class="sekcja">
                     <h3>POWIADOMIENIA OD NAS</h3>
+
                     <div class="prostokat">
 
                         <div class="pionowo">
@@ -235,6 +248,7 @@ button, input[type="submit"], input[type="reset"] {
 
                 <div class="sekcja">
                     <h3>WYBIERZ PREFEROWANĄ PORĘ</h3>
+
                     <div class="prostokat">
 
                         <div class="poziomo">
@@ -250,6 +264,7 @@ button, input[type="submit"], input[type="reset"] {
 
                 <div class="sekcja">
                     <h3>ILE MASZ LAT?</h3>
+
                     <div class="prostokat">
 
                         <select name="wiek">
@@ -264,6 +279,7 @@ button, input[type="submit"], input[type="reset"] {
 
                 <div class="sekcja">
                     <h3>RODZAJ UCZESTNICTWA</h3>
+
                     <div class="prostokat">
 
                         <select name="uczestnictwo">
@@ -277,6 +293,7 @@ button, input[type="submit"], input[type="reset"] {
 
                 <div class="sekcja">
                     <h3>DODATKOWE INFORMACJE</h3>
+
                     <div class="prostokat">
 
                         <textarea name="informacje"
@@ -291,8 +308,8 @@ button, input[type="submit"], input[type="reset"] {
 
         <br>
 
-        <input type="submit" value="WYŚLIJ FORMULARZ">
-        <input type="reset" value="ANULUJ">
+        <input type="submit" value="WYŚLIJ">
+        <input type="reset" value="CZYŚĆ">
 
     </form>
 
@@ -300,6 +317,7 @@ button, input[type="submit"], input[type="reset"] {
 
 </body>
 </html>
+
 
 
 
