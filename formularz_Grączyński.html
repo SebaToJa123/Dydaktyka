@@ -13,21 +13,11 @@
             margin: 20px;
         }
 
-        form {
-            width: 650px;
-            margin: auto;
-            padding: 20px;
-            background-color: white;
-            border: 2px solid #333;
-        }
-
-        h1 {
-            text-align: center;
-        }
-
         fieldset {
             margin-bottom: 15px;
             padding: 12px;
+            border: 1px solid #555;
+            background-color: white;
         }
 
         legend {
@@ -35,34 +25,32 @@
         }
 
         .poziomo label {
-            margin-right: 15px;
+            display: inline-block;
+            margin-right: 18px;
         }
 
         .pionowo label {
             display: block;
-            margin: 6px 0;
+            margin: 5px 0;
         }
 
-        .pole {
-            margin-bottom: 12px;
+        .sekcja {
+            margin-bottom: 20px;
         }
 
-        .pole input[type="text"],
-        .pole input[type="email"],
-        .pole input[type="password"],
-        select,
-        textarea {
-            margin-top: 5px;
-            padding: 6px;
+        input, select, textarea {
+            margin: 5px;
+            padding: 5px;
         }
 
         textarea {
-            width: 95%;
+            width: 90%;
+            max-width: 500px;
+            height: 100px;
         }
 
-        button, input[type="submit"],
-        input[type="reset"] {
-            padding: 10px 20px;
+        button, input[type="submit"], input[type="reset"] {
+            padding: 8px 16px;
             margin: 5px;
             cursor: pointer;
         }
@@ -71,283 +59,169 @@
 
 <body>
 
-<form action="mailto:mkryniew@ids.gda.pl?subject=NAZWISKO UCZNIA"
-      method="post"
-      enctype="text/plain">
-
-    <h1>Formularz zgłoszenia udziału w wydarzeniu szkolnym</h1>
+    <h1>Formularz zgłoszenia na wydarzenie szkolne</h1>
 
     <p>Kolor tła: #E8F0FE</p>
 
-    <hr>
+    <form
+        action="mailto:mkryniew@ids.gda.pl?subject=NAZWISKO_UCZNIA"
+        method="post"
+        enctype="text/plain">
 
-    <h3>Dane uczestnika</h3>
+        <fieldset>
+            <legend>Dane uczestnika</legend>
 
-    <div class="pole">
-        Imię i nazwisko:
-        <br>
-        <input type="text" name="imie_nazwisko">
-    </div>
+            <label for="imie">Imię:</label>
+            <input type="text" id="imie" name="imie">
 
-    <div class="pole">
-        Adres e-mail:
-        <br>
-        <input type="email" name="email">
-    </div>
+            <br>
 
-    <div class="pole">
-        Klasa:
-        <br>
-        <input type="text" name="klasa" value="2TI">
-    </div>
+            <label for="klasa">Klasa:</label>
+            <input type="text" id="klasa" name="klasa" value="2TI">
 
-    <div class="pole">
-        Numer telefonu (maksymalnie 9 znaków):
-        <br>
-        <input type="text" name="telefon" maxlength="9">
-    </div>
+            <br>
 
-    <div class="pole">
-        Hasło uczestnika:
-        <br>
-        <input type="password" name="haslo">
-    </div>
+            <label for="telefon">Numer telefonu:</label>
+            <input type="text" id="telefon" name="telefon" maxlength="9">
 
-    <hr>
+            <br>
 
-    <h3>Wybór preferencji</h3>
+            <label for="haslo">Hasło uczestnika:</label>
+            <input type="password" id="haslo" name="haslo">
 
-    <fieldset>
-        <legend>1. Wybierz preferowany termin (4 opcje)</legend>
+            <br>
 
-        <div class="poziomo">
-            <label>
-                <input type="radio" name="termin" value="Poniedzialek" checked>
-                Poniedziałek
-            </label>
+            <label for="miasto">Miasto:</label>
+            <input type="text" id="miasto" name="miasto">
+        </fieldset>
 
-            <label>
-                <input type="radio" name="termin" value="Wtorek">
-                Wtorek
-            </label>
+        <fieldset>
+            <legend>Wybierz rodzaj wydarzenia</legend>
 
-            <label>
-                <input type="radio" name="termin" value="Sroda">
-                Środa
-            </label>
+            <div class="poziomo">
+                <label><input type="radio" name="wydarzenie" value="Sportowe" checked> Sportowe</label>
+                <label><input type="radio" name="wydarzenie" value="Naukowe"> Naukowe</label>
+                <label><input type="radio" name="wydarzenie" value="Muzyczne"> Muzyczne</label>
+                <label><input type="radio" name="wydarzenie" value="Kulturalne"> Kulturalne</label>
+            </div>
+        </fieldset>
 
-            <label>
-                <input type="radio" name="termin" value="Czwartek">
-                Czwartek
-            </label>
-        </div>
-    </fieldset>
+        <fieldset>
+            <legend>Preferowana pora</legend>
 
-    <fieldset>
-        <legend>2. Wybierz sposób uczestnictwa (3 opcje)</legend>
+            <div class="pionowo">
+                <label><input type="radio" name="pora" value="Rano"> Rano</label>
+                <label><input type="radio" name="pora" value="Popoludnie"> Po południu</label>
+                <label><input type="radio" name="pora" value="Wieczor"> Wieczorem</label>
+            </div>
+        </fieldset>
 
-        <div class="pionowo">
-            <label>
-                <input type="radio" name="uczestnictwo" value="Osobiscie">
-                Osobiście
-            </label>
+        <fieldset>
+            <legend>Wybierz sposób uczestnictwa</legend>
 
-            <label>
-                <input type="radio" name="uczestnictwo" value="Online">
-                Online
-            </label>
+            <div class="poziomo">
+                <label><input type="radio" name="uczestnictwo" value="Osobiscie"> Osobiście</label>
+                <label><input type="radio" name="uczestnictwo" value="Online"> Online</label>
+                <label><input type="radio" name="uczestnictwo" value="Grupowo"> Grupowo</label>
+                <label><input type="radio" name="uczestnictwo" value="Indywidualnie"> Indywidualnie</label>
+                <label><input type="radio" name="uczestnictwo" value="Inne"> Inne</label>
+            </div>
+        </fieldset>
 
-            <label>
-                <input type="radio" name="uczestnictwo" value="Hybrydowo">
-                Hybrydowo
-            </label>
-        </div>
-    </fieldset>
+        <fieldset>
+            <legend>Wybierz swoje zainteresowania</legend>
 
-    <fieldset>
-        <legend>3. Wybierz ulubiony rodzaj aktywności (5 opcji)</legend>
+            <div class="pionowo">
+                <label><input type="checkbox" name="zainteresowania" value="Sport"> Sport</label>
+                <label><input type="checkbox" name="zainteresowania" value="Informatyka"> Informatyka</label>
+                <label><input type="checkbox" name="zainteresowania" value="Muzyka"> Muzyka</label>
+                <label><input type="checkbox" name="zainteresowania" value="Sztuka"> Sztuka</label>
+            </div>
+        </fieldset>
 
-        <div class="poziomo">
-            <label>
-                <input type="radio" name="aktywnosc" value="Sport">
-                Sport
-            </label>
+        <fieldset>
+            <legend>Wybierz dodatkowe aktywności</legend>
 
-            <label>
-                <input type="radio" name="aktywnosc" value="Muzyka">
-                Muzyka
-            </label>
+            <div class="pionowo">
+                <label><input type="checkbox" name="aktywnosci" value="Konkursy"> Konkursy</label>
+                <label><input type="checkbox" name="aktywnosci" value="Warsztaty"> Warsztaty</label>
+                <label><input type="checkbox" name="aktywnosci" value="Wyklady"> Wykłady</label>
+            </div>
+        </fieldset>
 
-            <label>
-                <input type="radio" name="aktywnosc" value="Gry">
-                Gry
-            </label>
+        <fieldset>
+            <legend>Wybierz potrzebne wyposażenie</legend>
 
-            <label>
-                <input type="radio" name="aktywnosc" value="Technologia">
-                Technologia
-            </label>
+            <div class="poziomo">
+                <label><input type="checkbox" name="wyposazenie" value="Laptop" checked> Laptop</label>
+                <label><input type="checkbox" name="wyposazenie" value="Telefon"> Telefon</label>
+                <label><input type="checkbox" name="wyposazenie" value="Sluchawki"> Słuchawki</label>
+                <label><input type="checkbox" name="wyposazenie" value="Notatnik"> Notatnik</label>
+                <label><input type="checkbox" name="wyposazenie" value="Inne"> Inne</label>
+            </div>
+        </fieldset>
 
-            <label>
-                <input type="radio" name="aktywnosc" value="Sztuka">
-                Sztuka
-            </label>
-        </div>
-    </fieldset>
+        <fieldset>
+            <legend>Wybierz kategorię</legend>
 
-    <hr>
+            <select name="kategoria">
+                <option value="informatyka" selected>Informatyka</option>
+                <option value="sport">Sport</option>
+                <option value="muzyka">Muzyka</option>
+                <option value="sztuka">Sztuka</option>
+                <option value="nauka">Nauka</option>
+            </select>
+        </fieldset>
 
-    <h3>Dodatkowe zainteresowania</h3>
+        <fieldset>
+            <legend>Wybierz poziom zaawansowania</legend>
 
-    <fieldset>
-        <legend>4. Wybierz swoje zainteresowania (4 opcje)</legend>
+            <select name="poziom" required>
+                <option value="" disabled selected>Wybierz...</option>
+                <option value="poczatkujacy">Początkujący</option>
+                <option value="sredni">Średni</option>
+                <option value="zaawansowany">Zaawansowany</option>
+                <option value="ekspert">Ekspert</option>
+            </select>
+        </fieldset>
 
-        <div class="pionowo">
-            <label>
-                <input type="checkbox" name="zainteresowania" value="Komputery">
-                Komputery
-            </label>
+        <fieldset>
+            <legend>Wybierz preferowany dzień</legend>
 
-            <label>
-                <input type="checkbox" name="zainteresowania" value="Sport">
-                Sport
-            </label>
+            <select name="dzien">
+                <option value="poniedzialek" selected>Poniedziałek</option>
+                <option value="wtorek">Wtorek</option>
+                <option value="sroda">Środa</option>
+            </select>
+        </fieldset>
 
-            <label>
-                <input type="checkbox" name="zainteresowania" value="Muzyka">
-                Muzyka
-            </label>
+        <fieldset>
+            <legend>Dodatkowe informacje</legend>
 
-            <label>
-                <input type="checkbox" name="zainteresowania" value="Film">
-                Film
-            </label>
-        </div>
-    </fieldset>
+            <label for="uwagi">Wpisz swoje uwagi:</label>
+            <br>
+            <textarea id="uwagi" name="uwagi"></textarea>
+        </fieldset>
 
-    <fieldset>
-        <legend>5. Wybierz dodatkowe zajęcia (3 opcje)</legend>
+        <fieldset>
+            <legend>Dodatkowe przyciski</legend>
 
-        <div class="pionowo">
-            <label>
-                <input type="checkbox" name="zajecia" value="Programowanie">
-                Programowanie
-            </label>
+            <button type="button" onclick="alert('Dziękujemy za zainteresowanie wydarzeniem!')">
+                INFORMACJA
+            </button>
 
-            <label>
-                <input type="checkbox" name="zajecia" value="Grafika">
-                Grafika komputerowa
-            </label>
+            <button type="button"
+                onclick="document.getElementById('uwagi').value = 'Chcę wziąć udział w wydarzeniu.'">
+                WPISZ WIADOMOŚĆ
+            </button>
+        </fieldset>
 
-            <label>
-                <input type="checkbox" name="zajecia" value="Robotyka">
-                Robotyka
-            </label>
-        </div>
-    </fieldset>
+        <input type="submit" value="WYŚLIJ">
+        <input type="reset" value="CZYŚĆ">
 
-    <fieldset>
-        <legend>6. Wybierz ulubione urządzenia (5 opcji)</legend>
-
-        <div class="poziomo">
-            <label>
-                <input type="checkbox" name="urzadzenia" value="Laptop" checked>
-                Laptop
-            </label>
-
-            <label>
-                <input type="checkbox" name="urzadzenia" value="Telefon">
-                Telefon
-            </label>
-
-            <label>
-                <input type="checkbox" name="urzadzenia" value="Tablet">
-                Tablet
-            </label>
-
-            <label>
-                <input type="checkbox" name="urzadzenia" value="Konsola">
-                Konsola
-            </label>
-
-            <label>
-                <input type="checkbox" name="urzadzenia" value="Komputer">
-                Komputer
-            </label>
-        </div>
-    </fieldset>
-
-    <hr>
-
-    <h3>Listy rozwijane</h3>
-
-    <div class="pole">
-        7. Wybierz województwo (5 opcji):
-        <br>
-
-        <select name="wojewodztwo">
-            <option value="Pomorskie" selected>Pomorskie</option>
-            <option value="Mazowieckie">Mazowieckie</option>
-            <option value="Malopolskie">Małopolskie</option>
-            <option value="Slaskie">Śląskie</option>
-            <option value="Wielkopolskie">Wielkopolskie</option>
-        </select>
-    </div>
-
-    <div class="pole">
-        8. Wybierz porę dnia (4 opcje):
-        <br>
-
-        <select name="pora_dnia">
-            <option value="" selected disabled>Wybierz porę dnia</option>
-            <option value="Rano">Rano</option>
-            <option value="Poludnie">Południe</option>
-            <option value="Popoludnie">Popołudnie</option>
-            <option value="Wieczor">Wieczór</option>
-        </select>
-    </div>
-
-    <div class="pole">
-        9. Wybierz poziom zaawansowania (3 opcje):
-        <br>
-
-        <select name="poziom">
-            <option value="Poczatkujacy" selected>Początkujący</option>
-            <option value="Sredni">Średni</option>
-            <option value="Zaawansowany">Zaawansowany</option>
-        </select>
-    </div>
-
-    <hr>
-
-    <h3>Dodatkowe informacje</h3>
-
-    <p>10. Napisz kilka słów o sobie:</p>
-
-    <textarea name="informacje" rows="5" cols="55"></textarea>
-
-    <hr>
-
-    <h3>Przyciski</h3>
-
-    <button type="button" onclick="alert('Dziękujemy za zainteresowanie wydarzeniem!')">
-        Informacja
-    </button>
-
-    <button type="button" onclick="document.getElementById('info').innerHTML='Formularz zgłoszeniowy wydarzenia szkolnego.'">
-        Pokaż opis
-    </button>
-
-    <p id="info"></p>
-
-    <br>
-
-    <input type="submit" value="WYŚLIJ">
-
-    <input type="reset" value="CZYŚĆ">
-
-</form>
+    </form>
 
 </body>
 </html>
+
 
