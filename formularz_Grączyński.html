@@ -7,21 +7,35 @@
 
     <style>
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             background-color: #E8F0FE;
-            margin: 20px;
+            margin: 25px;
+            color: #26364A;
         }
 
         .formularz {
-            background-color: white;
+            max-width: 1000px;
+            margin: auto;
             padding: 20px;
-            border: 1px solid gray;
-            max-width: 900px;
+            background-color: white;
+            border: 1px solid #AFC7DF;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #1769B0;
+            margin-bottom: 5px;
+        }
+
+        .opis {
+            color: #60758A;
+            margin-top: 5px;
+            margin-bottom: 20px;
         }
 
         .kolumny {
             display: flex;
-            gap: 20px;
+            gap: 18px;
         }
 
         .lewa, .prawa {
@@ -29,32 +43,102 @@
         }
 
         fieldset {
+            border: 1px solid #C5D8E8;
+            border-radius: 6px;
             margin-bottom: 15px;
-            padding: 10px;
+            padding: 12px;
         }
 
-        label {
+        legend {
+            color: #1769B0;
+            font-weight: bold;
+            padding: 0 6px;
+        }
+
+        .pole {
+            margin-bottom: 10px;
+        }
+
+        .pole label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 95%;
+            box-sizing: border-box;
+            padding: 9px;
+            border: 1px solid #B7CADB;
+            border-radius: 4px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        .poziomo label {
             display: inline-block;
-            margin: 5px;
+            margin: 5px 10px 5px 0;
         }
 
         .pionowo label {
             display: block;
-        }
-
-        input[type="text"], input[type="password"], select {
-            padding: 5px;
-            margin: 5px;
+            margin: 7px 0;
         }
 
         textarea {
-            width: 90%;
-            height: 80px;
+            width: 95%;
+            height: 85px;
+            box-sizing: border-box;
+            padding: 9px;
+            border: 1px solid #B7CADB;
+            border-radius: 4px;
+            resize: vertical;
         }
 
-        button, input[type="submit"], input[type="reset"] {
-            padding: 8px 15px;
-            margin: 5px;
+        .przyciski {
+            margin-top: 10px;
+        }
+
+        button,
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 10px 20px;
+            margin: 5px 5px 5px 0;
+            border: 1px solid #1769B0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button,
+        input[type="submit"] {
+            background-color: #1769B0;
+            color: white;
+        }
+
+        input[type="reset"] {
+            background-color: white;
+            color: #26364A;
+        }
+
+        button:hover,
+        input[type="submit"]:hover {
+            background-color: #0D508C;
+        }
+
+        @media (max-width: 700px) {
+            .kolumny {
+                display: block;
+            }
+
+            .lewa, .prawa {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -64,11 +148,13 @@
 <div class="formularz">
 
     <h1>Formularz rejestracyjny</h1>
-    <p>Wypełnij formularz, aby zgłosić swój udział.</p>
+    <p class="opis">Wypełnij formularz, aby zgłosić swój udział.</p>
+
     <p>Kolor tła: #E8F0FE</p>
 
     <form action="mailto:mkryniew@ids.gda.pl?subject=NAZWISKO_UCZNIA"
-          method="post" enctype="text/plain">
+          method="post"
+          enctype="text/plain">
 
         <div class="kolumny">
 
@@ -77,29 +163,44 @@
                 <fieldset>
                     <legend>Dane podstawowe</legend>
 
-                    Imię:<br>
-                    <input type="text" name="imie" placeholder="Wpisz imię"><br>
+                    <div class="pole">
+                        <label for="imie">Imię:</label>
+                        <input type="text" id="imie" name="imie"
+                               placeholder="Wpisz imię">
+                    </div>
 
-                    Nazwisko:<br>
-                    <input type="text" name="nazwisko" value="Jan Kowalski"><br>
+                    <div class="pole">
+                        <label for="nazwisko">Nazwisko:</label>
+                        <input type="text" id="nazwisko" name="nazwisko"
+                               value="Jan Kowalski">
+                    </div>
 
-                    Klasa:<br>
-                    <input type="text" name="klasa" maxlength="5"><br>
+                    <div class="pole">
+                        <label for="klasa">Klasa:</label>
+                        <input type="text" id="klasa" name="klasa"
+                               maxlength="5">
+                    </div>
 
-                    Hasło:<br>
-                    <input type="password" name="haslo"><br>
+                    <div class="pole">
+                        <label for="haslo">Hasło:</label>
+                        <input type="password" id="haslo" name="haslo">
+                    </div>
 
-                    Miasto:<br>
-                    <input type="text" name="miasto">
+                    <div class="pole">
+                        <label for="miasto">Miasto:</label>
+                        <input type="text" id="miasto" name="miasto">
+                    </div>
                 </fieldset>
 
                 <fieldset>
                     <legend>Wybierz płeć</legend>
 
-                    <label><input type="radio" name="plec" value="Kobieta" checked> Kobieta</label>
-                    <label><input type="radio" name="plec" value="Mezczyzna"> Mężczyzna</label>
-                    <label><input type="radio" name="plec" value="Inna"> Inna</label>
-                    <label><input type="radio" name="plec" value="Brak"> Nie podaję</label>
+                    <div class="poziomo">
+                        <label><input type="radio" name="plec" value="Kobieta" checked> Kobieta</label>
+                        <label><input type="radio" name="plec" value="Mezczyzna"> Mężczyzna</label>
+                        <label><input type="radio" name="plec" value="Inna"> Inna</label>
+                        <label><input type="radio" name="plec" value="Nie podaje"> Nie podaję</label>
+                    </div>
                 </fieldset>
 
                 <fieldset>
@@ -126,9 +227,10 @@
                 </fieldset>
 
                 <fieldset>
-                    <legend>Poziom znajomości</legend>
+                    <legend>Wybierz poziom</legend>
 
                     <select name="poziom">
+                        <option value="" selected disabled>Wybierz poziom</option>
                         <option value="Poczatkujacy">Początkujący</option>
                         <option value="Sredni">Średni</option>
                         <option value="Zaawansowany">Zaawansowany</option>
@@ -145,38 +247,45 @@
 
                     <p>Zaznacz swoje zainteresowania:</p>
 
-                    <label><input type="checkbox" name="zainteresowania" value="Gry"> Gry komputerowe</label><br>
-                    <label><input type="checkbox" name="zainteresowania" value="Sport"> Sport</label><br>
-                    <label><input type="checkbox" name="zainteresowania" value="Filmy"> Filmy i seriale</label><br>
-                    <label><input type="checkbox" name="zainteresowania" value="Muzyka"> Muzyka</label><br>
+                    <div class="pionowo">
+                        <label><input type="checkbox" name="zainteresowania" value="Gry"> Gry komputerowe</label>
+                        <label><input type="checkbox" name="zainteresowania" value="Sport"> Sport</label>
+                        <label><input type="checkbox" name="zainteresowania" value="Filmy"> Filmy i seriale</label>
+                    </div>
                 </fieldset>
 
                 <fieldset>
                     <legend>Preferowana pora</legend>
 
-                    <label><input type="radio" name="pora" value="Rano"> Rano</label><br>
-                    <label><input type="radio" name="pora" value="Popoludnie"> Po południu</label><br>
-                    <label><input type="radio" name="pora" value="Wieczor"> Wieczorem</label>
+                    <div class="pionowo">
+                        <label><input type="radio" name="pora" value="Rano"> Rano</label>
+                        <label><input type="radio" name="pora" value="Popoludnie"> Po południu</label>
+                        <label><input type="radio" name="pora" value="Wieczor"> Wieczorem</label>
+                    </div>
                 </fieldset>
 
                 <fieldset>
                     <legend>Preferowany kontakt</legend>
 
-                    <label><input type="radio" name="kontakt" value="Email"> E-mail</label>
-                    <label><input type="radio" name="kontakt" value="Telefon"> Telefon</label>
-                    <label><input type="radio" name="kontakt" value="SMS"> SMS</label>
-                    <label><input type="radio" name="kontakt" value="Osobiscie"> Osobiście</label>
-                    <label><input type="radio" name="kontakt" value="Inny"> Inny</label>
+                    <div class="poziomo">
+                        <label><input type="radio" name="kontakt" value="Email"> E-mail</label>
+                        <label><input type="radio" name="kontakt" value="Telefon"> Telefon</label>
+                        <label><input type="radio" name="kontakt" value="SMS"> SMS</label>
+                        <label><input type="radio" name="kontakt" value="Osobiscie"> Osobiście</label>
+                        <label><input type="radio" name="kontakt" value="Inny"> Inny</label>
+                    </div>
                 </fieldset>
 
                 <fieldset>
                     <legend>Dodatkowe opcje</legend>
 
-                    <label><input type="checkbox" name="opcje" value="Informacje" checked> Chcę otrzymywać informacje</label><br>
-                    <label><input type="checkbox" name="opcje" value="Nowosci"> Nowości</label><br>
-                    <label><input type="checkbox" name="opcje" value="Wydarzenia"> Wydarzenia</label><br>
-                    <label><input type="checkbox" name="opcje" value="Konkursy"> Konkursy</label><br>
-                    <label><input type="checkbox" name="opcje" value="Promocje"> Promocje</label>
+                    <div class="poziomo">
+                        <label><input type="checkbox" name="opcje" value="Informacje" checked> Informacje</label>
+                        <label><input type="checkbox" name="opcje" value="Nowosci"> Nowości</label>
+                        <label><input type="checkbox" name="opcje" value="Wydarzenia"> Wydarzenia</label>
+                        <label><input type="checkbox" name="opcje" value="Konkursy"> Konkursy</label>
+                        <label><input type="checkbox" name="opcje" value="Promocje"> Promocje</label>
+                    </div>
                 </fieldset>
 
                 <fieldset>
@@ -192,25 +301,32 @@
                 <fieldset>
                     <legend>Dodatkowe informacje</legend>
 
-                    <textarea name="informacje" placeholder="Napisz coś o sobie..."></textarea>
+                    <textarea name="informacje"
+                              placeholder="Napisz coś o sobie..."></textarea>
                 </fieldset>
 
             </div>
 
         </div>
 
-        <button type="button" onclick="alert('Dziękujemy za wypełnienie formularza!')">
-            INFORMACJA
-        </button>
+        <div class="przyciski">
 
-        <button type="button" onclick="document.getElementsByName('informacje')[0].value='Brak dodatkowych informacji.'">
-            WPISZ TEKST
-        </button>
+            <button type="button"
+                    onclick="alert('Dziękujemy za wypełnienie formularza!')">
+                INFORMACJA
+            </button>
 
-        <br><br>
+            <button type="button"
+                    onclick="document.getElementsByName('informacje')[0].value='Brak dodatkowych informacji.'">
+                WPISZ TEKST
+            </button>
 
-        <input type="submit" value="WYŚLIJ">
-        <input type="reset" value="CZYŚĆ">
+            <br><br>
+
+            <input type="submit" value="WYŚLIJ">
+            <input type="reset" value="CZYŚĆ">
+
+        </div>
 
     </form>
 
