@@ -2,223 +2,171 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <title>Formularz rejestracyjny</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            background-color: white;
-            margin: 15px;
-        }
-
-        .formularz {
-            width: 100%;
-            box-sizing: border-box;
-            margin: auto;
-            padding: 15px;
-            background-color: white;
-            border: 1px solid gray;
-        }
-
-        h1 {
-            color: black;
-        }
-
-        .kolumny {
-            display: flex;
-            gap: 25px;
-        }
-
-        .lewa, .prawa {
-            width: 50%;
-        }
-
-        .sekcja {
-            margin-bottom: 15px;
-        }
-
-        .sekcja h3 {
-            font-size: 16px;
-            margin-bottom: 6px;
-        }
-
-        .prostokat {
-            border: 1px solid gray;
-            padding: 12px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .pole {
-            margin: 8px 0;
-        }
-
-        .pole label {
-            display: block;
-        }
-
-        input[type="text"],
-        input[type="password"],
-        select {
-            padding: 6px;
-            margin-top: 4px;
-        }
-
-        .pionowo label {
-            display: block;
-            margin: 6px 0;
-        }
-
-        .poziomo label {
-            display: inline-block;
-            margin: 6px 8px 6px 0;
-        }
-
-        textarea {
-            width: 95%;
-            height: 70px;
-        }
-
-        button, input[type="submit"], input[type="reset"] {
-            padding: 8px 15px;
-            margin: 5px;
-            cursor: pointer;
-        }
-
-        @media (max-width: 700px) {
-            .kolumny {
-                display: block;
-            }
-
-            .lewa, .prawa {
-                width: 100%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Formularz rejestracyjny</title>
+<style>
+body {
+font-family: Arial;
+background-color: white;
+margin: 15px;        }
+.formularz {
+width: 100%;
+box-sizing: border-box;
+margin: auto;
+padding: 15px;
+background-color: white;
+border: 1px solid gray;
+}
+h1 {
+color: black;
+}
+.kolumny {
+display: flex;
+gap: 25px;
+}
+.lewa, .prawa {
+width: 50%;
+}
+.sekcja {
+margin-bottom: 15px;
+}
+.sekcja h3 {
+font-size: 16px;
+margin-bottom: 6px;
+}
+.prostokat {
+border: 1px solid gray;
+padding: 12px;
+width: 100%;
+box-sizing: border-box;
+}
+.pole {
+margin: 8px 0;
+}
+.pole label {
+display: block;
+}
+input[type="text"],
+input[type="password"],
+select {
+padding: 6px;
+margin-top: 4px;
+}
+.pionowo label {
+display: block;
+margin: 6px 0;
+}
+.poziomo label {
+display: inline-block;
+margin: 6px 8px 6px 0;
+}
+textarea {
+width: 95%;
+height: 70px;
+}
+button, input[type="submit"], input[type="reset"] {
+padding: 8px 15px;
+margin: 5px;
+cursor: pointer;
+}
+@media (max-width: 700px) {
+.kolumny {
+display: block;
+}
+.lewa, .prawa {
+width: 100%;
+}
+}
+</style>
 </head>
-
 <body>
-
 <div class="formularz">
-
-    <h1>FORMULARZ REJESTRACYJNY</h1>
-    <p>Wypełnij wszystkie pola, aby utworzyć swoje konto.</p>
-    <p>Kolor tła: #FFFFFF</p>
-
-    <form action="mailto:mkryniew@ids.gda.pl?subject=NAZWISKO_UCZNIA"
-          method="post"
-          enctype="text/plain">
-
-        <div class="kolumny">
-
-            <div class="lewa">
-
-                <div class="sekcja">
-                    <h3>DANE PODSTAWOWE</h3>
-
-                    <div class="prostokat">
-
-                        <div class="pole">
-                            <label for="imie">Imię:</label>
-                            <input type="text" id="imie" name="imie"
-                                   placeholder="Wpisz imię">
-                        </div>
-
-                        <div class="pole">
-                            <label for="nazwisko">Nazwisko:</label>
-                            <input type="text" id="nazwisko" name="nazwisko"
-                                   value="Jan Kowalski">
-                        </div>
-
-                        <div class="pole">
-                            <label for="email">Adres e-mail:</label>
-                            <input type="text" id="email" name="email"
-                                   maxlength="30" placeholder="Wpisz e-mail">
-                        </div>
-
-                        <div class="pole">
-                            <label for="haslo">Hasło:</label>
-                            <input type="password" id="haslo" name="haslo">
-                        </div>
-
-                        <div class="pole">
-                            <label for="miasto">Miasto:</label>
-                            <input type="text" id="miasto" name="miasto">
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="sekcja">
-                    <h3>WYBIERZ OPCJĘ</h3>
-
-                    <div class="prostokat">
-
-                        <p>Płeć:</p>
-
-                        <div class="poziomo">
-                            <label><input type="radio" name="plec" value="Kobieta" checked> Kobieta</label>
-                            <label><input type="radio" name="plec" value="Mezczyzna"> Mężczyzna</label>
-                            <label><input type="radio" name="plec" value="Inna"> Inna</label>
-                            <label><input type="radio" name="plec" value="Nie podaje"> Nie podaję</label>
-                        </div>
-
-                        <p>Kraj zamieszkania:</p>
-
-                        <select name="kraj">
-                            <option value="Polska" selected>Polska</option>
-                            <option value="Niemcy">Niemcy</option>
-                            <option value="Francja">Francja</option>
-                            <option value="Hiszpania">Hiszpania</option>
-                            <option value="Wlochy">Włochy</option>
-                        </select>
-
-                        <p>Ulubione kolory:</p>
-
-                        <div class="poziomo">
-                            <label><input type="checkbox" name="kolory" value="Czerwony"> Czerwony</label>
-                            <label><input type="checkbox" name="kolory" value="Niebieski" checked> Niebieski</label>
-                            <label><input type="checkbox" name="kolory" value="Szary"> Szary</label>
-                            <label><input type="checkbox" name="kolory" value="Zolty"> Żółty</label>
-                            <label><input type="checkbox" name="kolory" value="Czarny"> Czarny</label>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="prawa">
-
-                <div class="sekcja">
-                    <h3>ZAINTERESOWANIA</h3>
-
-                    <div class="prostokat">
-
-                        <p>Zaznacz, co Cię interesuje (możesz wybrać kilka):</p>
-
-                        <div class="pionowo">
-                            <label><input type="checkbox" name="zainteresowania" value="Gry"> Gry komputerowe</label>
-                            <label><input type="checkbox" name="zainteresowania" value="Sport"> Sport</label>
-                            <label><input type="checkbox" name="zainteresowania" value="Filmy"> Filmy i seriale</label>
-                            <label><input type="checkbox" name="zainteresowania" value="Muzyka"> Muzyka</label>
-                        </div>
-
-                        <button type="button"
-                            onclick="document.querySelectorAll('input[name=zainteresowania]').forEach(p => p.checked = true)">
-                            ZAZNACZ WSZYSTKIE
-                        </button>
-
-                        <button type="button"
-                            onclick="document.querySelectorAll('input[name=zainteresowania]').forEach(p => p.checked = false)">
-                            ODZNACZ WSZYSTKIE
-                        </button>
-
-                    </div>
-                </div>
-
-                <div class="sekcja">
+<h1>FORMULARZ REJESTRACYJNY</h1>
+<p>Wypełnij wszystkie pola, aby utworzyć swoje konto.</p>
+<form action="mailto:mkryniew@ids.gda.pl?subject=Grączyński_Sebastian"
+method="post"
+enctype="text/plain">
+<div class="kolumny">
+<div class="lewa">
+<div class="sekcja">
+<h3>DANE PODSTAWOWE</h3>
+<div class="prostokat">
+<div class="pole">
+<label for="imie">Imię:</label>
+<input type="text" id="imie" name="imie"
+placeholder="Wpisz imię">                                
+</div>
+<div class="pole">
+<label for="nazwisko">Nazwisko:</label>
+<input type="text" id="nazwisko" name="nazwisko"
+value="Kowalski">
+</div>
+<div class="pole">
+<label for="email">Adres e-mail:</label>
+<input type="text" id="email" name="email"
+maxlength="30" placeholder="Wpisz e-mail">
+</div>
+<div class="pole">
+<label for="haslo">Hasło:</label>
+<input type="password" id="haslo" name="haslo">
+</div>
+<div class="pole">
+<label for="miasto">Miasto:</label>
+<input type="text" id="miasto" name="miasto">
+</div>
+</div>
+</div>
+<div class="sekcja">
+<h3>WYBIERZ OPCJĘ</h3>
+<div class="prostokat">
+<p>Płeć:</p>
+<div class="poziomo">
+<label><input type="radio" name="plec" value="Kobieta" checked> Kobieta</label>
+<label><input type="radio" name="plec" value="Mezczyzna"> Mężczyzna</label>
+<label><input type="radio" name="plec" value="Inna"> Inna</label>
+<label><input type="radio" name="plec" value="Nie podaje"> Nie podaję</label>
+</div>
+<p>Kraj zamieszkania:</p>
+<select name="kraj">
+<option value="Polska" selected>Polska</option>
+<option value="Niemcy">Niemcy</option>
+<option value="Francja">Francja</option>
+<option value="Hiszpania">Hiszpania</option>
+<option value="Wlochy">Włochy</option>
+</select>
+<p>Ulubione kolory:</p>
+<div class="poziomo">
+<label><input type="checkbox" name="kolory" value="Czerwony"> Czerwony</label>
+<label><input type="checkbox" name="kolory" value="Niebieski" checked> Niebieski</label>
+<label><input type="checkbox" name="kolory" value="Szary"> Szary</label>
+<label><input type="checkbox" name="kolory" value="Zolty"> Żółty</label>
+<label><input type="checkbox" name="kolory" value="Czarny"> Czarny</label>
+</div>
+</div>
+</div>
+</div>
+<div class="prawa">
+<div class="sekcja">
+<h3>ZAINTERESOWANIA</h3>
+<div class="prostokat">
+<p>Zaznacz, co Cię interesuje (możesz wybrać kilka):</p>
+<div class="pionowo">
+<label><input type="checkbox" name="zainteresowania" value="Gry"> Gry komputerowe</label>
+<label><input type="checkbox" name="zainteresowania" value="Sport"> Sport</label>
+<label><input type="checkbox" name="zainteresowania" value="Filmy"> Filmy i seriale</label>
+<label><input type="checkbox" name="zainteresowania" value="Muzyka"> Muzyka</label>
+</div>
+<button type="button"
+onclick="document.querySelectorAll('input[name=zainteresowania]').forEach(p => p.checked = true)">
+ZAZNACZ WSZYSTKIE
+</button>
+<button type="button"
+onclick="document.querySelectorAll('input[name=zainteresowania]').forEach(p => p.checked = false)">
+ODZNACZ WSZYSTKIE
+</button>
+</div>
+</div>
+<div class="sekcja">
                     <h3>PREFERENCJE (SPOSÓB KONTAKTU)</h3>
 
                     <div class="prostokat">
@@ -291,15 +239,6 @@
                     </div>
                 </div>
 
-                <div class="sekcja">
-                    <h3>DODATKOWE INFORMACJE</h3>
-
-                    <div class="prostokat">
-
-                        <textarea name="informacje"
-                                  placeholder="Napisz coś o sobie..."></textarea>
-
-                    </div>
                 </div>
 
             </div>
